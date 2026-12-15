@@ -1,9 +1,32 @@
 # Metriqen
 
-**Local LLM inference gateway, admission control and reproducible serving experiments.** Go + FastAPI + Ollama, designed as a transparent **local AI infrastructure engineering portfolio**, not an internet-facing SaaS or new inference kernel.
+**Local LLM serving gateway and performance engineering**  
+Go · Python · FastAPI · Ollama
 
-[![CI](https://github.com/naim-munshi/metriqen-llm-serving-optimization/actions/workflows/ci.yml/badge.svg)](https://github.com/naim-munshi/metriqen-llm-serving-optimization/actions/workflows/ci.yml)
-[MIT License](LICENSE) · [System architecture](#system-architecture) · [Engineering case study](docs/PORTFOLIO_CASE_STUDY.md) · [Actual status](docs/PORTFOLIO_CURRENT_STATUS.md) · [Unreleased changelog](CHANGELOG.md)
+Metriqen explores the engineering between an LLM runtime and an application: bounded admission, OpenAI-compatible streaming, cancellation, operational controls and repeatable performance measurement. It is a local research prototype, not a new inference kernel or a production SaaS.
+
+[![CI](https://github.com/naim-munshi/metriqen-llm-serving-optimization/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/naim-munshi/metriqen-llm-serving-optimization/actions/workflows/ci.yml)
+[MIT License](LICENSE) · [Case study](docs/PORTFOLIO_CASE_STUDY.md) · [Quickstart](#quickstart--local-inference) · [Benchmark evidence](docs/benchmarks/experiments/2026-10-20-ollama-parallelism-abab.md)
+
+## Engineering at a glance
+
+| Component | Engineering contribution |
+| --- | --- |
+| Go gateway | JSON/SSE inference API, bounded admission, cancellation and error handling |
+| Local model runtime | Ollama integration, optional model lifecycle controls |
+| Control plane | FastAPI with optional local authorization and operations features |
+| Evaluation | Repeatable concurrency studies, latency/throughput and separate quality checks |
+
+**What the experiments show:** serving changes can improve one workload while hurting another. Historical parallelism and FIFO experiments found workload-dependent trade-offs; they do not establish a causal speedup from Metriqen. Results retain their original experimental conditions and dates.
+
+**Status (reviewed December 15, 2026):** local prototype; portfolio v1.0 has not been released. [October 31 main CI](https://github.com/naim-munshi/metriqen-llm-serving-optimization/actions/runs/41190048685) passed on the current main source at the time of this review. Source CI is not independent Mac hardware, browser, production security or performance acceptance.
+
+[System architecture](#system-architecture) · [Offline demo](#one-command-offline-portfolio-demo) · [Release evidence and limitations](docs/PORTFOLIO_CURRENT_STATUS.md)
+
+## Detailed engineering record and acceptance gates
+
+<details>
+<summary>Historical release decision, local runtime blockers and acceptance checklist</summary>
 
 ## Current release decision — October 31, 2026
 
@@ -26,6 +49,8 @@ This prints a sanitized blocker report, **not benchmark approval**.
 The historical [October 27 release closeout](docs/operations/v1-final-closeout.md) and [October 14 development status](docs/PROJECT_STATUS.md) are dated snapshots, not today's evidence. See the [real Mac handoff](docs/operations/portfolio-final-mac-handoff.md). For safe existing-local-service checks only, use the [readonly reviewer preflight](docs/operations/local-readonly-review-preflight.md); its synthetic CI and real local health checks cannot approve P4/P5.
 
 **Scope boundary:** optional v2 public HTTPS, Google OAuth login and actual GPU autoscaling remain separate roadmap work. The reviewed v1 does not advertise those as production-ready. Third-party Ollama models, datasets and dependencies retain their own license terms; the repository's MIT does not relicense weights.
+
+</details>
 
 ## At a glance
 
